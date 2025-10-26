@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Glacier Glide Ice Arena offers premium ice skating lessons, public sessions, parties, and elite programs in a modern, welcoming environment."
+    />
+    <title>Glacier Glide Ice Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              icy: {
+                light: '#E8F5FF',
+                DEFAULT: '#CFE9FF',
+                dark: '#4AA3D9',
+                navy: '#112D4E',
+                accent: '#0F7EF1'
+              }
+            },
+            fontFamily: {
+              sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+              display: ['Playfair Display', 'ui-serif', 'Georgia']
+            },
+            boxShadow: {
+              glow: '0 20px 45px rgba(79, 163, 217, 0.25)'
+            },
+            backgroundImage: {
+              'hero-ice':
+                "linear-gradient(rgba(17,45,78,0.65), rgba(17,45,78,0.45)), url('https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?auto=format&fit=crop&w=1920&q=80')"
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="font-sans text-slate-800 bg-slate-50 antialiased">
+    <div
+      id="preloader"
+      class="fixed inset-0 z-50 grid place-items-center bg-white transition-opacity duration-500"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="loader-wave" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <p class="mt-6 text-sm font-medium uppercase tracking-[0.35em] text-icy-dark">
+        Gliding into view
+      </p>
+    </div>
+
+    <header
+      id="siteHeader"
+      class="fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-out"
+      aria-label="Primary navigation"
+    >
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+        <a
+          href="#hero"
+          class="flex items-center gap-3 text-2xl font-semibold tracking-tight text-white transition-colors duration-300"
+        >
+          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white/20 shadow-glow backdrop-blur">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              class="h-7 w-7 text-white"
+              aria-hidden="true"
+            >
+              <path
+                d="M3.75 19.5 9 13.5l3 3 8.25-9M16.5 5.25h3.75v3.75"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          Glacier Glide
+        </a>
+        <nav class="hidden items-center gap-10 lg:flex">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#programs" class="nav-link">Programs</a>
+          <a href="#gallery" class="nav-link">Gallery</a>
+          <a href="#schedule" class="nav-link">Schedule</a>
+          <a href="#testimonials" class="nav-link">Testimonials</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <button
+          id="mobileToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          class="flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white transition hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-icy-dark"
+        >
+          <span class="sr-only">Open navigation</span>
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+      <div
+        id="mobileNav"
+        class="pointer-events-none absolute inset-x-4 top-[88px] scale-95 transform rounded-3xl bg-white/90 p-6 opacity-0 shadow-glow backdrop-blur transition-all duration-300 lg:hidden"
+      >
+        <div class="flex flex-col space-y-4 text-lg font-medium text-icy-navy">
+          <a href="#about" class="mobile-link">About</a>
+          <a href="#programs" class="mobile-link">Programs</a>
+          <a href="#gallery" class="mobile-link">Gallery</a>
+          <a href="#schedule" class="mobile-link">Schedule</a>
+          <a href="#testimonials" class="mobile-link">Testimonials</a>
+          <a href="#contact" class="mobile-link">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section
+        id="hero"
+        class="relative flex min-h-screen items-center justify-center overflow-hidden bg-hero-ice bg-cover bg-center"
+      >
+        <div class="absolute inset-0 bg-gradient-to-b from-icy-navy/80 via-icy-navy/70 to-icy-navy/60"></div>
+        <div class="absolute inset-0 hero-parallax"></div>
+        <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-6 text-center text-white">
+          <span class="inline-flex items-center rounded-full bg-white/20 px-4 py-1 text-sm uppercase tracking-[0.35em]">
+            Discover Your Glide
+          </span>
+          <h1
+            class="mt-6 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
+            data-animate="fade-up"
+          >
+            Elevate Your Ice Skating Experience
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg text-white/80" data-animate="fade-up" data-delay="100">
+            From first-time skaters to competitive champions, Glacier Glide Ice Arena delivers premier coaching, vibrant
+            community events, and unforgettable memories on the ice.
+          </p>
+          <div class="mt-10 flex flex-wrap justify-center gap-4" data-animate="fade-up" data-delay="150">
+            <a href="#schedule" class="btn-primary">View Schedule</a>
+            <a href="#contact" class="btn-secondary">Plan Your Visit</a>
+          </div>
+          <button
+            id="scrollIndicator"
+            type="button"
+            class="group mt-20 flex items-center justify-center"
+            aria-label="Scroll to about section"
+          >
+            <span class="scroll-mouse"></span>
+            <span class="ml-3 text-xs font-semibold uppercase tracking-[0.35em] text-white/70 group-hover:text-white">
+              Scroll
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section id="about" class="section-wrapper">
+        <div class="section-heading" data-animate="fade-up">
+          <span class="eyebrow">Who We Are</span>
+          <h2 class="title">Precision, Grace, and Community on Ice</h2>
+          <p class="subtitle">
+            We are a team of passionate skaters, coaches, and community leaders dedicated to creating a safe, inclusive, and
+            inspiring home for ice sports.
+          </p>
+        </div>
+        <div class="grid gap-12 lg:grid-cols-2">
+          <div class="space-y-6 text-lg leading-relaxed" data-animate="fade-right">
+            <p>
+              Glacier Glide Ice Arena is a state-of-the-art facility featuring Olympic-size rinks, immersive lighting, and
+              luxurious amenities designed for athletes and families. Our programs champion excellence while embracing the joy of
+              skating for all ages.
+            </p>
+            <p>
+              With a multidisciplinary coaching team, performance labs, and curated wellness partners, we deliver a holistic
+              skating journey. Whether you dream of mastering basic skills or taking center ice on a grand stage, we glide beside
+              you at every turn.
+            </p>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl bg-white p-6 shadow-glow" data-animate="zoom-in">
+                <h3 class="text-lg font-semibold text-icy-navy">Our Mission</h3>
+                <p class="mt-3 text-sm text-slate-600">
+                  To ignite a lifelong passion for ice sports through elite coaching, inspiring experiences, and unwavering support.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-white p-6 shadow-glow" data-animate="zoom-in" data-delay="80">
+                <h3 class="text-lg font-semibold text-icy-navy">Our Values</h3>
+                <ul class="mt-3 space-y-2 text-sm text-slate-600">
+                  <li>• Safety and inclusivity</li>
+                  <li>• Performance excellence</li>
+                  <li>• Community connection</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2" data-animate="fade-left">
+            <figure class="overflow-hidden rounded-3xl bg-white/40 shadow-glow">
+              <img
+                src="https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?auto=format&fit=crop&w=900&q=80"
+                alt="Ice skaters practicing spins"
+                class="gallery-image"
+              />
+            </figure>
+            <figure class="overflow-hidden rounded-3xl bg-white/40 shadow-glow">
+              <img
+                src="https://images.unsplash.com/photo-1522780209446-8a0a5f924d44?auto=format&fit=crop&w=900&q=80"
+                alt="Coach assisting a young skater"
+                class="gallery-image"
+              />
+            </figure>
+            <figure class="overflow-hidden rounded-3xl bg-white/40 shadow-glow sm:col-span-2">
+              <img
+                src="https://images.unsplash.com/photo-1494498902660-41c67d61797e?auto=format&fit=crop&w=1350&q=80"
+                alt="Illuminated indoor ice rink"
+                class="gallery-image"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="programs" class="section-wrapper bg-icy-light/60">
+        <div class="section-heading" data-animate="fade-up">
+          <span class="eyebrow">Programs</span>
+          <h2 class="title">Comprehensive Ice Experiences</h2>
+          <p class="subtitle">
+            Tailored coaching pathways, dynamic events, and immersive sessions designed to nurture every skater.
+          </p>
+        </div>
+        <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+          <article class="program-card" data-animate="fade-up">
+            <div class="program-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 21v-4.5a2.5 2.5 0 0 1 5 0V21"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M12 6.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M16.5 3.75h3.75v3.75"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path d="M20.25 3.75 15 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Beginner Essentials</h3>
+            <p>
+              Progressive curriculum covering balance, stride, and confidence-building activities with certified coaches.
+            </p>
+          </article>
+          <article class="program-card" data-animate="fade-up" data-delay="40">
+            <div class="program-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M7.5 4.5c.75 1.2 2.25 3 4.5 3s3.75-1.8 4.5-3m-9 15c.75-1.2 2.25-3 4.5-3s3.75 1.8 4.5 3M4.5 7.5c1.2.75 3 2.25 3 4.5s-1.8 3.75-3 4.5m15-9c-1.2.75-3 2.25-3 4.5s1.8 3.75 3 4.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Intermediate Flow</h3>
+            <p>
+              Edges, turns, and agility drills paired with video analysis to refine technique and boost artistry.
+            </p>
+          </article>
+          <article class="program-card" data-animate="fade-up" data-delay="80">
+            <div class="program-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="m14.25 5.25-1.5 6h6l-5.25 7.5 1.5-6h-6l5.25-7.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Advanced Elite</h3>
+            <p>
+              Intensive private coaching, choreography, off-ice conditioning, and competition prep tailored to elite athletes.
+            </p>
+          </article>
+          <article class="program-card" data-animate="fade-up">
+            <div class="program-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path
+                  d="M15 10.5a3 3 0 1 1-3-3 3 3 0 0 1 3 3ZM2.25 12s3 1.5 9.75 1.5S21.75 12 21.75 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M5.25 18.75s3-1.5 6.75-1.5 6.75 1.5 6.75 1.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Public Skating</h3>
+            <p>
+              Immersive lighting, live DJs, and themed experiences for families, friends, and solo skaters to unwind.
+            </p>
+          </article>
+          <article class="program-card" data-animate="fade-up" data-delay="40">
+            <div class="program-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path
+                  d="M12 9.75 8.25 14.25h7.5L12 9.75Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M4.5 6h15M7.5 3h9M9 18h6m-7.5 3h9"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>Birthday &amp; Events</h3>
+            <p>
+              Curated celebrations with private suites, custom playlists, and on-ice hosts guiding unforgettable moments.
+            </p>
+          </article>
+          <article class="program-card" data-animate="fade-up" data-delay="80">
+            <div class="program-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path
+                  d="M4.125 19.125 9.75 6.375l2.25 9 3.375-3.375 4.5 7.125"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Figure Skating</h3>
+            <p>
+              Elite artistry with choreography labs, showcase productions, and mentorship from national champions.
+            </p>
+          </article>
+          <article class="program-card" data-animate="fade-up">
+            <div class="program-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <path
+                  d="M7.5 4.5H6a3 3 0 0 0-3 3v3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M16.5 4.5H18a3 3 0 0 1 3 3v3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="m3 18 4.5-3 3 3 3-3 4.5 3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>Hockey Academy</h3>
+            <p>
+              Position-specific training, power skating, and video-assisted strategy to sharpen competitive play.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" class="section-wrapper">
+        <div class="section-heading" data-animate="fade-up">
+          <span class="eyebrow">Gallery</span>
+          <h2 class="title">Moments Captured on Ice</h2>
+          <p class="subtitle">
+            Highlights from recent showcases, competitions, and community nights. Tap any image to expand.
+          </p>
+        </div>
+        <div class="gallery-grid" role="list">
+          <button type="button" class="gallery-card" data-image="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1600&q=80" aria-label="Open image of figure skater" data-animate="zoom-in">
+            <img
+              src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=900&q=80"
+              alt="Figure skater performing a jump"
+              class="gallery-image"
+            />
+          </button>
+          <button type="button" class="gallery-card" data-image="https://images.unsplash.com/photo-1542319630-55fb7e113bcd?auto=format&fit=crop&w=1600&q=80" aria-label="Open image of outdoor rink" data-animate="zoom-in" data-delay="40">
+            <img
+              src="https://images.unsplash.com/photo-1542319630-55fb7e113bcd?auto=format&fit=crop&w=900&q=80"
+              alt="Outdoor skating rink with city skyline"
+              class="gallery-image"
+            />
+          </button>
+          <button type="button" class="gallery-card" data-image="https://images.unsplash.com/photo-1521438641567-6fa7a53a47d4?auto=format&fit=crop&w=1600&q=80" aria-label="Open image of hockey players" data-animate="zoom-in" data-delay="80">
+            <img
+              src="https://images.unsplash.com/photo-1521438641567-6fa7a53a47d4?auto=format&fit=crop&w=900&q=80"
+              alt="Youth hockey training session"
+              class="gallery-image"
+            />
+          </button>
+          <button type="button" class="gallery-card" data-image="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=80" aria-label="Open image of ice sculptures" data-animate="zoom-in">
+            <img
+              src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"
+              alt="Ice sculptures illuminated"
+              class="gallery-image"
+            />
+          </button>
+          <button type="button" class="gallery-card" data-image="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1600&q=80" aria-label="Open image of synchronized skaters" data-animate="zoom-in" data-delay="40">
+            <img
+              src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=900&q=80"
+              alt="Synchronized figure skaters"
+              class="gallery-image"
+            />
+          </button>
+          <button type="button" class="gallery-card" data-image="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=1600&q=80" aria-label="Open image of rink lighting" data-animate="zoom-in" data-delay="80">
+            <img
+              src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=900&q=80"
+              alt="Colorful lighting over ice rink"
+              class="gallery-image"
+            />
+          </button>
+        </div>
+      </section>
+
+      <section id="schedule" class="section-wrapper bg-white">
+        <div class="section-heading" data-animate="fade-up">
+          <span class="eyebrow">Schedule &amp; Pricing</span>
+          <h2 class="title">Plan Your Week on Ice</h2>
+          <p class="subtitle">
+            Daily sessions tailored to every level, plus flexible membership options for ultimate freedom on the rink.
+          </p>
+        </div>
+        <div class="grid gap-8 lg:grid-cols-[1fr_0.6fr]">
+          <div class="overflow-hidden rounded-3xl bg-icy-light/60 p-1 shadow-glow" data-animate="fade-right">
+            <div class="grid divide-y divide-white/40 bg-white/70 text-sm text-slate-600 sm:text-base">
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 font-semibold uppercase tracking-wide text-icy-navy">
+                <span class="col-span-3">Day</span>
+                <span class="col-span-5">Session</span>
+                <span class="col-span-4">Time</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Monday</span>
+                <span class="col-span-5">Beginner Foundations</span>
+                <span class="col-span-4">4:00 PM – 5:30 PM</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Tuesday</span>
+                <span class="col-span-5">Hockey Power Skating</span>
+                <span class="col-span-4">6:00 PM – 7:30 PM</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Wednesday</span>
+                <span class="col-span-5">Intermediate Edge Lab</span>
+                <span class="col-span-4">5:00 PM – 6:30 PM</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Thursday</span>
+                <span class="col-span-5">Figure Skating Choreo</span>
+                <span class="col-span-4">4:30 PM – 6:00 PM</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Friday</span>
+                <span class="col-span-5">Freestyle + Off-Ice Conditioning</span>
+                <span class="col-span-4">5:30 PM – 7:30 PM</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Saturday</span>
+                <span class="col-span-5">Public Glow Skate</span>
+                <span class="col-span-4">6:00 PM – 9:00 PM</span>
+              </div>
+              <div class="grid grid-cols-12 items-center gap-3 px-6 py-4 hover:bg-icy-light/80">
+                <span class="col-span-3 font-semibold text-icy-navy">Sunday</span>
+                <span class="col-span-5">Family Learn-to-Skate</span>
+                <span class="col-span-4">2:00 PM – 4:00 PM</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-6" data-animate="fade-left">
+            <div class="rounded-3xl bg-gradient-to-br from-icy-dark/90 via-icy-navy to-icy-accent/80 p-8 text-white shadow-glow">
+              <h3 class="text-xl font-semibold">Memberships &amp; Pricing</h3>
+              <ul class="mt-4 space-y-3 text-sm text-white/85">
+                <li><strong>Single Session:</strong> $25 · includes skate rental &amp; warm beverage</li>
+                <li><strong>Unlimited Monthly:</strong> $189 · access to all public sessions &amp; open training</li>
+                <li><strong>Elite Program:</strong> $399 · weekly private coaching &amp; performance analysis</li>
+              </ul>
+              <a href="#contact" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-icy-light">
+                Reserve your spot
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m9 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+            <div class="rounded-3xl bg-white p-8 shadow-glow">
+              <h3 class="text-lg font-semibold text-icy-navy">Need equipment?</h3>
+              <p class="mt-2 text-sm text-slate-600">
+                Premium skate fittings, blade sharpening, protective gear, and stylists available on-site.
+              </p>
+              <div class="mt-4 flex items-center gap-4">
+                <span class="inline-flex items-center rounded-full bg-icy-light px-4 py-2 text-xs font-semibold uppercase tracking-[0.35em] text-icy-dark">
+                  Open Daily
+                </span>
+                <span class="text-sm text-slate-500">10:00 AM – 10:00 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="section-wrapper bg-icy-light/60">
+        <div class="section-heading" data-animate="fade-up">
+          <span class="eyebrow">Testimonials</span>
+          <h2 class="title">Stories from the Ice</h2>
+          <p class="subtitle">
+            Hear from our community of skaters, families, and coaches who bring Glacier Glide to life every day.
+          </p>
+        </div>
+        <div class="testimonial-slider" data-animate="fade-up">
+          <button type="button" class="slider-control prev" aria-label="Previous testimonial">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m15 6-6 6 6 6" /></svg>
+          </button>
+          <div class="slider-track">
+            <article class="testimonial-card" id="testimonial-1" aria-hidden="false">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-lg font-semibold text-icy-navy">Sofia Martinez</h3>
+                  <p class="text-sm text-slate-500">Competitive Figure Skater</p>
+                </div>
+                <div aria-label="5 star rating" class="flex items-center text-icy-accent">
+                  ★★★★★
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600">
+                “The coaching team at Glacier Glide transformed my artistry and jump technique. Their technology-driven feedback and
+                performance support have taken me to national podiums.”
+              </p>
+            </article>
+            <article class="testimonial-card" id="testimonial-2" aria-hidden="true">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-lg font-semibold text-icy-navy">Grant Lewis</h3>
+                  <p class="text-sm text-slate-500">Hockey Parent</p>
+                </div>
+                <div aria-label="5 star rating" class="flex items-center text-icy-accent">
+                  ★★★★★
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600">
+                “Our son’s stride and confidence improved within weeks. Glacier Glide blends discipline with fun, and the staff truly
+                cares about each athlete’s journey.”
+              </p>
+            </article>
+            <article class="testimonial-card" id="testimonial-3" aria-hidden="true">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-lg font-semibold text-icy-navy">Amelia &amp; Rowan</h3>
+                  <p class="text-sm text-slate-500">Birthday Celebration</p>
+                </div>
+                <div aria-label="5 star rating" class="flex items-center text-icy-accent">
+                  ★★★★★
+                </div>
+              </div>
+              <p class="mt-4 text-sm text-slate-600">
+                “From custom playlists to on-ice hosts, Glacier Glide made our celebration unforgettable. Every detail was seamless.”
+              </p>
+            </article>
+          </div>
+          <button type="button" class="slider-control next" aria-label="Next testimonial">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" /></svg>
+          </button>
+        </div>
+        <div class="slider-pagination" role="tablist" aria-label="Testimonial pagination">
+          <button type="button" class="slider-dot active" data-index="0" role="tab" aria-selected="true" aria-controls="testimonial-1">
+            <span class="sr-only">Testimonial 1</span>
+          </button>
+          <button type="button" class="slider-dot" data-index="1" role="tab" aria-selected="false" aria-controls="testimonial-2">
+            <span class="sr-only">Testimonial 2</span>
+          </button>
+          <button type="button" class="slider-dot" data-index="2" role="tab" aria-selected="false" aria-controls="testimonial-3">
+            <span class="sr-only">Testimonial 3</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="contact" class="section-wrapper">
+        <div class="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <div class="section-heading text-left" data-animate="fade-up">
+              <span class="eyebrow">Connect</span>
+              <h2 class="title">Visit Glacier Glide Ice Arena</h2>
+              <p class="subtitle">
+                Reach out for bookings, private lessons, or group experiences. Our team responds within one business day.
+              </p>
+            </div>
+            <form id="contactForm" class="contact-form" novalidate data-animate="fade-right">
+              <div class="grid gap-6 sm:grid-cols-2">
+                <label class="form-group">
+                  <span class="form-label">Full Name</span>
+                  <input type="text" name="name" autocomplete="name" required aria-required="true" />
+                  <span class="form-error">Please enter your name.</span>
+                </label>
+                <label class="form-group">
+                  <span class="form-label">Email</span>
+                  <input type="email" name="email" autocomplete="email" required aria-required="true" />
+                  <span class="form-error">Enter a valid email address.</span>
+                </label>
+                <label class="form-group">
+                  <span class="form-label">Phone</span>
+                  <input type="tel" name="phone" autocomplete="tel" required aria-required="true" />
+                  <span class="form-error">Include a 10-digit phone number.</span>
+                </label>
+                <label class="form-group">
+                  <span class="form-label">Interest</span>
+                  <select name="interest" required aria-required="true">
+                    <option value="">Select a program</option>
+                    <option>Learn to Skate</option>
+                    <option>Hockey Academy</option>
+                    <option>Figure Skating</option>
+                    <option>Public Sessions</option>
+                    <option>Events &amp; Parties</option>
+                  </select>
+                  <span class="form-error">Please select an interest.</span>
+                </label>
+              </div>
+              <label class="form-group">
+                <span class="form-label">Message</span>
+                <textarea name="message" rows="4" required aria-required="true"></textarea>
+                <span class="form-error">Let us know how we can help.</span>
+              </label>
+              <button type="submit" class="btn-primary mt-6">Submit Inquiry</button>
+              <p class="mt-3 text-sm text-slate-500">
+                By submitting this form you agree to our privacy policy and allow us to contact you regarding your inquiry.
+              </p>
+            </form>
+          </div>
+          <div class="space-y-6" data-animate="fade-left">
+            <div class="overflow-hidden rounded-3xl bg-white shadow-glow">
+              <iframe
+                title="Map to Glacier Glide Ice Arena"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345093745!2d144.95373531564542!3d-37.81627917975195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQ5JzAwLjYiUyAxNDTCsDU3JzE0LjMiRQ!5e0!3m2!1sen!2sau!4v1615969939579!5m2!1sen!2sau"
+                width="100%"
+                height="360"
+                style="border:0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+            <div class="rounded-3xl bg-icy-light/60 p-8 shadow-glow">
+              <h3 class="text-lg font-semibold text-icy-navy">Contact Details</h3>
+              <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                <li>
+                  <strong>Address:</strong> 1800 Frostline Avenue, Suite 12, Aurora Heights
+                </li>
+                <li>
+                  <strong>Phone:</strong>
+                  <a href="tel:+1234567890" class="text-icy-dark hover:text-icy-accent">(123) 456-7890</a>
+                </li>
+                <li>
+                  <strong>Email:</strong>
+                  <a href="mailto:hello@glacierglide.com" class="text-icy-dark hover:text-icy-accent">hello@glacierglide.com</a>
+                </li>
+              </ul>
+              <div class="mt-5 flex items-center gap-4">
+                <a href="https://www.instagram.com" class="social-link" aria-label="Instagram">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7.5 3h9a4.5 4.5 0 0 1 4.5 4.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16.125 7.875h.008v.008h-.008v-.008ZM12 15.375a3.375 3.375 0 1 0 0-6.75 3.375 3.375 0 0 0 0 6.75Z" />
+                  </svg>
+                </a>
+                <a href="https://www.facebook.com" class="social-link" aria-label="Facebook">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 5.02 3.67 9.18 8.47 9.93v-7.03H7.9v-2.9h2.44v-2.2c0-2.41 1.43-3.74 3.62-3.74 1.05 0 2.15.19 2.15.19v2.36h-1.21c-1.19 0-1.56.74-1.56 1.5v1.88h2.66l-.43 2.9h-2.23V22c4.8-.75 8.47-4.91 8.47-9.93Z" />
+                  </svg>
+                </a>
+                <a href="https://www.tiktok.com" class="social-link" aria-label="TikTok">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 448 512">
+                    <path d="M448,209.9a210.06,210.06,0,0,1-122.77-39.25V349.4a162.92,162.92,0,1,1-140.6-161.15v83.42a78.55,78.55,0,1,0,54,74.76V0h86.62a121.18,121.18,0,0,0,1.86,22.17,122.23,122.23,0,0,0,53.13,80.15A121.68,121.68,0,0,0,448,122.53Z" />
+                  </svg>
+                </a>
+              </div>
+              <div class="mt-6 rounded-2xl bg-white/70 p-6 text-sm text-slate-600">
+                <h4 class="text-base font-semibold text-icy-navy">Opening Hours</h4>
+                <ul class="mt-3 space-y-1">
+                  <li>Monday – Friday: 10:00 AM – 10:00 PM</li>
+                  <li>Saturday: 9:00 AM – 11:00 PM</li>
+                  <li>Sunday: 9:00 AM – 8:00 PM</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-icy-navy text-white">
+      <div class="mx-auto grid max-w-6xl gap-8 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <a href="#hero" class="text-2xl font-semibold tracking-tight">Glacier Glide</a>
+          <p class="mt-4 text-sm text-white/70">
+            Inspiring the next generation of skaters with innovative coaching, immersive events, and a vibrant ice community.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-[0.35em] text-white/60">Quick Links</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/80">
+            <li><a href="#about" class="footer-link">About</a></li>
+            <li><a href="#programs" class="footer-link">Programs</a></li>
+            <li><a href="#schedule" class="footer-link">Schedule</a></li>
+            <li><a href="#testimonials" class="footer-link">Testimonials</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-[0.35em] text-white/60">Resources</h3>
+          <ul class="mt-4 space-y-3 text-sm text-white/80">
+            <li><a href="#contact" class="footer-link">Contact</a></li>
+            <li><a href="#" class="footer-link">Safety Protocols</a></li>
+            <li><a href="#" class="footer-link">Coaching Team</a></li>
+            <li><a href="#" class="footer-link">Membership Terms</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-[0.35em] text-white/60">Newsletter</h3>
+          <form class="mt-4 flex flex-col gap-3">
+            <label class="sr-only" for="newsletter-email">Email address</label>
+            <input
+              type="email"
+              id="newsletter-email"
+              name="newsletter"
+              placeholder="Email address"
+              class="rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm text-white placeholder:text-white/60 focus:border-white focus:outline-none"
+            />
+            <button type="submit" class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-icy-navy transition hover:bg-icy-light">
+              Join the Club
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-white/10 py-6 text-center text-xs text-white/50">
+        © <span id="year"></span> Glacier Glide Ice Arena. All rights reserved.
+      </div>
+    </footer>
+
+    <button
+      id="backToTop"
+      type="button"
+      aria-label="Back to top"
+      class="fixed bottom-6 right-6 hidden h-12 w-12 items-center justify-center rounded-full bg-icy-accent text-white shadow-lg transition hover:bg-icy-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m5 15 7-7 7 7" />
+      </svg>
+    </button>
+
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-6 backdrop-blur"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+    >
+      <button type="button" class="absolute right-6 top-6 text-white transition hover:text-icy-light" id="lightboxClose" aria-label="Close image preview">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightboxImage" src="" alt="Expanded gallery view" class="max-h-[80vh] w-auto rounded-3xl shadow-glow" />
+    </div>
+
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>
